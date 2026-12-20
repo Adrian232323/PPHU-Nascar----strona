@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warsztat samochodowy Krotoszyn | Nascar – serwis, SKP, myjnia</title>
+<meta name="description" content="Warsztat samochodowy Nascar w Krotoszynie – serwis, diagnostyka, geometria kół Hunter, stacja kontroli pojazdów, wulkanizacja i myjnia. Zadzwoń: 62 722 68 48.">
+<link rel="canonical" href="https://nascar.com.pl/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Nascar Krotoszyn">
+<meta property="og:title" content="Warsztat samochodowy Krotoszyn | Nascar">
+<meta property="og:description" content="Serwis, diagnostyka, geometria kół, stacja kontroli pojazdów i myjnia w jednym miejscu.">
+<meta property="og:url" content="https://nascar.com.pl/">
+<link rel="icon" href="./static/favicon.ico" sizes="any" />
+<link rel="stylesheet" href="./sass/main.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@1,700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/6b54bc24a8.js" crossorigin="anonymous" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Nascar – Warsztat samochodowy Krotoszyn",
+  "legalName": "P.P.H.U. \"NASCAR\" Agnieszka Naskrętska",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ul. Ostrowska 157",
+    "addressLocality": "Krotoszyn",
+    "postalCode": "63-700",
+    "addressCountry": "PL"
+  },
+  "telephone": "+48627226848",
+  "url": "https://nascar.com.pl/",
+  "areaServed": "Krotoszyn",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "16:00"
+  }
+}
+</script>
+</head>
+<body>
+
+<div class="promo-popup-overlay" id="promoOverlay" role="dialog" aria-modal="true" aria-labelledby="promoPopupTitle" aria-hidden="true" inert>
+  <div class="promo-popup" id="promoPopup">
+    <button class="promo-popup-close" id="promoPopupClose" type="button" aria-label="Zamknij okno">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="promo-popup-media">
+      <img src="./img/wulkanizacja.webp" alt="Wymiana opon na zimowe w warsztacie Nascar w Krotoszynie" width="880" height="495" loading="lazy" decoding="async">
+    </div>
+    <div class="promo-popup-body">
+      <span class="promo-popup-badge">Sezon zimowy</span>
+      <h2 class="promo-popup-title" id="promoPopupTitle">Czas na zimowe opony</h2>
+      <p class="promo-popup-text">
+        Zadbaj o bezpieczeństwo przed zimą. Wymienimy, wyważymy i sprawdzimy <strong>opony na sezon zimowy</strong>
+      </p>
+      
+      <div class="promo-popup-actions">
+        <a href="./wymiana-opon.html" class="promo-popup-btn promo-popup-btn-primary" id="promoPopupClaim">
+          <span>Dowiedz się więcej<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <button type="button" class="promo-popup-btn promo-popup-btn-secondary" id="promoPopupLater">
+          <span>Może później</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay = document.getElementById('promoOverlay');
+  var closeBtn = document.getElementById('promoPopupClose');
+  var laterBtn = document.getElementById('promoPopupLater');
+  var claimBtn = document.getElementById('promoPopupClaim');
+  var SESSION_KEY = 'nascarPromoDismissed';
+  var lastFocus = null;
+
+  function isDismissed() {
+    try { return !!sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
+  }
+  function remember() {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  }
+
+  function openPopup() {
+    if (isDismissed()) return;
+    lastFocus = document.activeElement;
+    overlay.classList.remove('is-closing');
+    overlay.removeAttribute('inert');
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('is-visible');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closePopup() {
+    overlay.classList.add('is-closing');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('inert', '');
+    document.body.style.overflow = '';
+    remember();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    window.setTimeout(function () {
+      overlay.classList.remove('is-visible', 'is-closing');
+    }, 350);
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+  laterBtn.addEventListener('click', closePopup);
+  claimBtn.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closePopup();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('is-visible')) return;
+    if (e.key === 'Escape') { closePopup(); return; }
+    if (e.key === 'Tab') {
+      var f = overlay.querySelectorAll('a[href], button:not([disabled])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  window.addEventListener('load', function () {
+    window.setTimeout(openPopup, 900);
+  });
+})();
+</script>
+
+<section class="top-section" id="home">
+
+  <nav class="navbar" id="navbar" aria-label="Nawigacja główna">
+    <div class="topbar">
+  <div class="topbar-inner">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Nascar+Ostrowska+157+Krotoszyn"
+       class="topbar-item topbar-location" target="_blank" rel="noopener"
+       aria-label="Zobacz lokalizację na mapie">
+      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+      <span>Ostrowska 157, Krotoszyn</span>
+    </a>
+
+    <div class="topbar-contact">
+      <a href="tel:+48668124983" class="topbar-item">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <span>668 124 983</span>
+      </a>
+      <a href="mailto:biuro@nascar.com.pl" class="topbar-item topbar-mail">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <span>biuro@nascar.com.pl</span>
+      </a>
+    </div>
+  </div>
+</div>
+    
+
+    <div class="navbar-mobile">
+      <a href="./index.html#home" class="logo-link" aria-label="Strona główna – Nascar Krotoszyn">
+        <img src="./img/premio-logo.svg" alt="Nascar – warsztat samochodowy Krotoszyn" class="logo-photo" width="160" height="48" loading="eager">
+      </a>
+
+      <button class="navbar-toggle" id="navbar-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu nawigacyjne">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="menu-mobile" id="mobile-menu" role="region" aria-label="Menu mobilne">
+      <ul class="menu-mobile-list">
+        <li class="menu-item">
+          <a href="./serwis-samochodowy.html" class="menu-link">Serwis Samochodowy</a>
+        </li>
+
+      
+
+        <li class="menu-item">
+          <a href="./geometria-kol-krotoszyn.html" class="menu-link">Geometria Kół</a>
+        </li>
+        <li class="menu-item">
+          <a href="./stacja-kontroli-pojazdow.html" class="menu-link">Stacja kontroli pojazdów</a>
+        </li>
+          <li class="menu-item menu-item-dropdown">
+          <button class="menu-link menu-dropdown-toggle" type="button" aria-expanded="false" aria-controls="mobile-services">
+            <span>Inne</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-submenu" id="mobile-services">
+            <a href="./quick-check-drive.html" class="mobile-submenu-link">System Quick Check Drive</a>
+            <a href="./regeneracja-skrzyn-biegow-krotoszyn.html" class="mobile-submenu-link">Naprawa skrzyń biegów</a>
+             <a href="./cennik-nascar.html" class="mobile-submenu-link">Cennik</a>
+            
+          </div>
+        </li>
+        <li class="menu-item">
+          <a href="./wymiana-opon.html" class="menu-link">Wulkanizacja</a>
+        </li>
+        <li class="menu-item">
+          <a href="./myjnia-bezdotykowa.html" class="menu-link">Myjnia Bezdotykowa</a>
+        </li>
+        
+        <li class="menu-item">
+          <a href="./felgi.html" class="menu-link">Felgi Aluminiowe</a>
+        </li>
+        
+        <li class="menu-item">
+          <a href="./index.html#kontakt" class="menu-link">Kontakt</a>
+        </li>
+      </ul>
+
+   <div class="booking-mobile">
+        <a href="./rezerwacja.html" class="booking-link booking-meet" target="_blank" rel="noopener" aria-label="Zarezerwuj termin wizyty">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          Zarezerwuj termin
+        </a>
+        <a href="tel:+48627226848" class="booking-link booking-phone" aria-label="Zadzwoń do warsztatu">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          Zadzwoń
+        </a>
+      </div>
+    </div>
+
+    <div class="navbar-desktop">
+      <div class="company-link">
+        <a href="./index.html#home" class="logo-link" aria-label="Strona główna – Nascar Krotoszyn">
+          <img src="./img/premio-logo.svg" alt="Nascar – warsztat samochodowy Krotoszyn" class="logo-photo" width="160" height="48" loading="eager">
+        </a>
+      </div> 
+
+      <ul class="menu-desktop" role="list">
+        <li class="menu-item"><a href="./serwis-samochodowy.html" class="menu-link">Serwis</a></li>
+        <li class="menu-item"><a href="./geometria-kol-krotoszyn.html" class="menu-link">Geometria</a></li>
+        <li class="menu-item"><a href="./myjnia-bezdotykowa.html" class="menu-link">Myjnia</a></li>
+        <li class="menu-item"><a href="./felgi.html" class="menu-link">Felgi</a></li>
+        <li class="menu-item"><a href="./wymiana-opon.html" class="menu-link">Wulkanizacja</a></li>
+         <li class="menu-item"><a href="./stacja-kontroli-pojazdow.html" class="menu-link">Stacja kontroli</a></li>
+      </ul>
+
+      <div class="booking-desktop">
+        <a href="./rezerwacja.html" class="booking-desktop-link" aria-label="Zarezerwuj termin wizyty w warsztacie">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          Zarezerwuj termin
+        </a>
+      </div>
+    </div>
+  </nav>
+ <header class="site-header hero-slider" id="heroSlider" aria-roledescription="karuzela" aria-label="Wyróżnione usługi">
+
+ 
+  <div class="hero-slide hero-slide--main" data-label="Warsztat samochodowy" role="group" aria-roledescription="slajd">
+    <div class="hero-golden-orb" aria-hidden="true"></div>
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">PPHU NASCAR PREMIO</p>
+      </div>
+      <p class="header-title-slide">Warsztat samochodowy w Krotoszynie –
+      <span>serwis i obsługa Twojego samochodu</span></p>
+      <p class="header-text">Od drobnych napraw po diagnostykę komputerową. Serwisujemy samochody mieszkańców Krotoszyna i okolic.</p>
+      <div class="header-btn">
+        <a href="tel:+48627226848" class="header-link header-link-contact" aria-label="Zadzwoń teraz do warsztatu Nascar"><i class="fa-solid fa-phone" aria-hidden="true"></i> Zadzwoń teraz</a>
+        <a href="/rezerwacja.html" class="header-link header-link-booking">Zarezerwuj termin</a>
+      </div>
+    </div>
+  </div>
+<div class="hero-slide hero-slide--felgi" data-label="Geometria kół" role="group" aria-roledescription="slajd">
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">Konfigurator Felg ALCAR </p>
+      </div>
+      <p class="header-title-slide">  Dobierz felgi do swojego samochodu
+  <span>Zobacz je jeszcze przed zakupem</span></p>
+      <p class="header-text">  Właściwie dobrane felgi poprawiają wygląd samochodu i nadają mu wyrazistego charakteru.
+  Współpracujemy z grupą ALCAR, europejskim liderem w produkcji felg, dzięki czemu możemy
+  zaproponować felgi do wszystkich typów pojazdów. Skorzystaj z 3D konfiguratora felg ALCAR
+  i zobacz, jak Twoje auto będzie wyglądać z wybranym modelem. Do wyboru masz ponad 1400 modeli samochodów.</p>
+      <div class="header-btn">
+        <a href="tel:+48627226848" class="header-link header-link-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Zadzwoń teraz</a>
+        <a href="./felgi.html" class="header-link header-link-booking">Otwórz konfigurator</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-slide hero-slide--geometry" data-label="Geometria kół" role="group" aria-roledescription="slajd">
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">Hunter Quick Check Drive</p>
+      </div>
+      <p class="header-title-slide">Sprawdź ustawienie kół
+  <span>Bez montowania głowic pomiarowych</span></p>
+      <p class="header-text">  Przejedź samochodem przez urządzenie Hunter Quick Check Drive.
+  System w kilka sekund wykonuje pomiar i przygotowuje raport,
+  który pomaga ocenić, czy potrzebna jest dokładniejsza kontrola geometrii.</p>
+      <div class="header-btn">
+        <a href="tel:+48627226848" class="header-link header-link-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Zadzwoń teraz</a>
+        <a href="./quick-check-drive.html" class="header-link header-link-booking">Dowiedz się więcej</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="hero-slide hero-slide--station" data-desktop-only data-label="Stacja kontroli pojazdów" role="group" aria-roledescription="slajd">
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">Stacja Kontroli Pojazdów</p>
+      </div>
+      <p class="header-title-slide">  Badania techniczne pojazdów w Krotoszynie
+  <span>Samochody i motocykle </span></p>
+      <p class="header-text"> Prowadzimy Stację Kontroli Pojazdów przy ul. Ostrowskiej 157
+          w Krotoszynie. Wykonujemy badania techniczne samochodów,
+          motocykli, przyczep i innych pojazdów objętych obowiązkiem
+          badania.</p>
+      <div class="header-btn">
+        <a href="tel:+48602259682" class="header-link header-link-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Zadzwoń teraz</a>
+        <a href="./stacja-kontroli-pojazdow.html" class="header-link header-link-booking">Dowiedz się więcej</a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="hero-slide hero-slide--wash" data-desktop-only data-label="Myjnia bezdotykowa" role="group" aria-roledescription="slajd">
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">Myjnia bezdotykowa</p>  
+      </div>
+      <p class="header-title-slide"> Myjnia samoobsługowa w Krotoszynie
+  <span>Wybierz program i umyj auto po swojemu</span></p>
+      <p class="header-text"> Na naszej myjni bezdotykowej umyjesz samochód przy użyciu
+    wysokiego ciśnienia i odpowiednio dobranej chemii. Bez szczotek,
+    które mogą powodować mikrozarysowania lakieru. Do wyboru masz
+    kilka programów mycia, dzięki którym dopasujesz sposób czyszczenia
+    do stopnia zabrudzenia auta.</p>
+      <div class="header-btn">
+        <a href="./myjnia-bezdotykowa.html" class="header-link header-link-contact">Dowiedz się więcej</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Ostrowska+157+Krotoszyn" class="header-link header-link-booking" target="_blank"> <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Znajdź nas na mapie </a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="hero-slide hero-slide--tires" data-desktop-only data-label="Wulkanizacja" role="group" aria-roledescription="slajd">
+    <div class="header-box wrapper-header">
+      <div class="offer-decoration-header" aria-hidden="true">
+        <hr><p class="offer-decoration-text-header">Wulkanizacja</p>
+      </div>
+      <p class="header-title-slide">  Wymiana i serwis opon
+  <span>Wyważanie kół i obsługa czujników TPMS</span></p>
+      <p class="header-text"> Przygotuj samochód na nowy sezon. Wykonujemy wymianę opon,
+      sezonową zmianę kół i wyważanie, dbając o prawidłowe przygotowanie
+      samochodu do jazdy. Skontaktuj się z warsztatem NASCAR PREMIO
+      w Krotoszynie i umów dogodny termin.</p>
+      <div class="header-btn">
+        <a href="tel:+48627226848" class="header-link header-link-contact"><i class="fa-solid fa-phone" aria-hidden="true"></i> Zadzwoń teraz</a>
+        <a href="./wymiana-opon.html" class="header-link header-link-booking">Dowiedz się więcej</a>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="visually-hidden">Warsztat samochodowy Krotoszyn – serwis, diagnostyka, stacja kontroli pojazdów, myjnia</h1>
+
+  <div class="hero-slider-controls">
+    <button type="button" class="hero-slider-arrow hero-slider-prev" id="heroPrev" aria-label="Poprzedni slajd"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <div class="hero-slider-dots" id="heroDots" role="group" aria-label="Wybierz slajd"></div>
+    <button type="button" class="hero-slider-arrow hero-slider-next" id="heroNext" aria-label="Następny slajd"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="white-block white-block-left" aria-hidden="true"></div>
+</header>
+<script>
+  (() => {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  const update = () => navbar.classList.toggle('is-scrolled', window.scrollY > 10);
+
+  window.addEventListener('scroll', update, { passive: true });
+  update(); // na wypadek odświeżenia strony w środku
+})();
+</script>
+ <script>
+(() => {
+  const slider = document.getElementById('heroSlider');
+  if (!slider) return;
+
+  const all = [...slider.querySelectorAll('.hero-slide')];
+  const dotsBox = document.getElementById('heroDots');
+  const mobile = matchMedia('(max-width: 576px)');   // ten sam breakpoint co w CSS
+  const DELAY = 5000;                                // 3 sekundy
+
+  let slides = [], current = 0, timer = null;
+
+  const stop = () => { clearInterval(timer); timer = null; };
+
+  const play = () => {
+    stop();
+    if (document.hidden || slides.length < 2) return;
+    timer = setInterval(() => go(current + 1), DELAY);
+  };
+
+  function render() {
+    all.forEach(s => {
+      const on = s === slides[current];
+      s.classList.toggle('is-active', on);
+      s.inert = !on;
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    slides.forEach((s, i) => s.setAttribute('aria-label', `${i + 1} z ${slides.length}`));
+    [...dotsBox.children].forEach((d, i) => {
+      d.classList.toggle('is-active', i === current);
+      d.toggleAttribute('aria-current', i === current);
+    });
+  }
+
+  function go(i) {
+    current = (i + slides.length) % slides.length;
+    render();
+  }
+
+  function build() {
+    slides = all.filter(s => !(mobile.matches && s.hasAttribute('data-desktop-only')));
+    current = 0;
+    dotsBox.replaceChildren(...slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hero-dot';
+      b.setAttribute('aria-label', `Slajd ${i + 1}: ${s.dataset.label}`);
+      b.addEventListener('click', () => { go(i); play(); });
+      return b;
+    }));
+    render();
+    play();
+  }
+
+  document.getElementById('heroNext').addEventListener('click', () => { go(current + 1); play(); });
+  document.getElementById('heroPrev').addEventListener('click', () => { go(current - 1); play(); });
+
+  // pauza tylko przy nawigacji klawiaturą i gdy karta jest w tle
+  slider.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) stop(); });
+  slider.addEventListener('focusout', play);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+
+  slider.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    go(current + (e.key === 'ArrowRight' ? 1 : -1));
+    play();
+  });
+
+  // swipe
+  let x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+  slider.addEventListener('touchstart', e => {
+    x0 = x1 = e.touches[0].clientX;
+    y0 = y1 = e.touches[0].clientY;
+    stop();
+  }, { passive: true });
+  slider.addEventListener('touchmove', e => {
+    x1 = e.touches[0].clientX;
+    y1 = e.touches[0].clientY;
+  }, { passive: true });
+  slider.addEventListener('touchend', () => {
+    const dx = x1 - x0;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(y1 - y0)) go(current + (dx < 0 ? 1 : -1));
+    play();
+  }, { passive: true });
+
+  // zmiana szerokości (obrót telefonu, resize) przebudowuje listę slajdów
+  mobile.addEventListener('change', build);
+
+  build();
+})();
+</script>
+</section>
+
+
+
+<section class="benefit benefit-white">
+    <div class="wrapper">
+        <div class="offer-decoration" aria-hidden="true">
+            <hr class="reveal reveal--fade-up">
+            <p class="offer-decoration-text reveal reveal--fade-up">
+                Kilka słów o nas
+            </p>
+        </div>
+
+        <h2 class="offer-title reveal reveal--fade-up" id="promotion-heading">
+            <span>PPHU NASCAR PREMIO</span> – Od ponad 30 lat  pomagamy kierowcom z Krotoszyna i okolic
+        </h2>
+
+        <div class="benefit-box">
+            <div class="benefit-box-text reveal reveal--fade-right delay-100">
+                <p class="benefit-text">
+                    Dobry serwis to nie tylko naprawa samochodu. To także
+                    rzetelna diagnoza, jasne informacje i pewność, że ktoś
+                    naprawdę zajął się problemem. Przez lata
+          rozwijaliśmy zakres usług i zaplecze techniczne,
+          odpowiadając na zmieniające się potrzeby kierowców.
+                </p>
+
+                <p class="benefit-text">
+                    Zależy nam, aby klient wiedział, co dzieje się z jego
+          samochodem. Dlatego przed rozpoczęciem prac ustalamy
+          zakres usługi, a w przypadku wykrycia dodatkowych
+          problemów informujemy o nich i omawiamy dalsze kroki.
+                </p>
+            </div>
+
+            <div class="benefit-box-img reveal reveal--fade-left delay-100">
+                <div class="accent-box"></div>
+                <img
+                    src="./img/wulkanizacja.webp"
+                    alt="Warsztat samochodowy PPHU NASCAR w Krotoszynie"
+                    class="benefit-box-photo"
+                    loading="lazy"
+                >
+            </div>
+        </div>
+
+        <ul class="benefit-list reveal reveal--fade-up delay-100">
+      <li class="benefit-item">
+        <i class="fa-solid fa-calendar-check benefit-icon"
+           aria-hidden="true"></i>
+        <p class="benfit-item-title">Ustalony zakres prac</p>
+        <p class="benfetit-item-text">
+          Omawiamy zgłoszony problem i ustalamy, czego dotyczy usługa.
+        </p>
+      </li>
+
+      <li class="benefit-item">
+        <i class="fa-solid fa-comments benefit-icon"
+           aria-hidden="true"></i>
+        <p class="benfit-item-title">Kontakt z klientem</p>
+        <p class="benfetit-item-text">
+          Informujemy o wykrytych usterkach i proponowanych rozwiązaniach.
+        </p>
+      </li>
+
+      <li class="benefit-item">
+        <i class="fa-solid fa-clock-rotate-left benefit-icon"
+           aria-hidden="true"></i>
+        <p class="benfit-item-title">Ponad 30 lat działalności</p>
+        <p class="benfetit-item-text">
+          Od lat obsługujemy kierowców z Krotoszyna i okolic.
+        </p>
+      </li>
+
+      <li class="benefit-item">
+        <i class="fa-solid fa-location-dot benefit-icon"
+           aria-hidden="true"></i>
+        <p class="benfit-item-title">Wiele usług na miejscu</p>
+        <p class="benfetit-item-text">
+          Warsztat, stacja kontroli pojazdów i myjnia działają
+          pod jednym adresem.
+        </p>
+      </li>
+    </ul>
+
+
+        <div class="nascar-link reveal reveal--fade-up delay-100">
+            <a href="tel:+48627226848" class="nascar-btn">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                Skontaktuj się z nami
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="offer-section" id="oferta" aria-labelledby="offer-heading">
+  <div class="wrapper">
+
+    <div class="offer-header">
+      <div class="offer-decoration" aria-hidden="true">
+        <hr>
+        <p class="offer-decoration-text">Jedno miejsce - wiele możliwości</p>
+      </div>
+      <h2 class="offer-title" id="offer-heading">
+        Kompleksowa obsługa <span> samochodów w Krotoszynie</span> 
+      </h2>
+    </div>
+
+    <div class="offer-grid">
+
+      <a href="./stacja-kontroli-pojazdow.html" class="offer-card">
+        <div class="offer-card-image" style="background-image: url('./img/stacja-header.png');"></div>
+        <div class="offer-card-overlay" aria-hidden="true"></div>
+        <div class="offer-card-content">
+          <h3 class="offer-card-title">Stacja Kontroli Pojazdów</h3>
+          <p class="offer-card-text">
+           Badania techniczne samochodów, motocykli, przyczep
+            i innych pojazdów.
+          </p>
+          <span class="offer-card-link">Zobacz szczegóły <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a href="./geometria-kol-krotoszyn.html" class="offer-card">
+        <div class="offer-card-image" style="background-image: url('./img/quick-header.png');"></div>
+        <div class="offer-card-overlay" aria-hidden="true"></div>
+        <div class="offer-card-content">
+          <h3 class="offer-card-title">Geometria Kół</h3>
+          <p class="offer-card-text">
+            Kontrola i regulacja ustawienia kół z wykorzystaniem
+            specjalistycznego sprzętu pomiarowego.
+          </p>
+          <span class="offer-card-link">Zobacz szczegóły <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a href="./serwis-samochodowy.html" class="offer-card">
+        <div class="offer-card-image" style="background-image: url('./img/serwis-header.png');"></div>
+        <div class="offer-card-overlay" aria-hidden="true"></div>
+        <div class="offer-card-content">
+          <h3 class="offer-card-title">Serwis Samochodowy</h3>
+          <p class="offer-card-text">
+            Diagnostyka, naprawy mechaniczne i bieżąca obsługa
+            samochodów osobowych.
+          </p>
+          <span class="offer-card-link">Zobacz szczegóły <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a href="./myjnia-bezdotykowa.html" class="offer-card">
+        <div class="offer-card-image" style="background-image: url('./img/myjnia-tlo.webp');"></div>
+        <div class="offer-card-overlay" aria-hidden="true"></div>
+        <div class="offer-card-content">
+          <h3 class="offer-card-title">Myjnia samoobsługowa</h3>
+          <p class="offer-card-text">
+             Samoobsługowe stanowiska i programy pozwalające
+            zadbać o czystość samochodu.
+          </p>
+          <span class="offer-card-link">Zobacz szczegóły <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="services" aria-labelledby="promotion-heading">
+ 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "PREMIO NASCAR",
+    "description": "Warsztat samochodowy i Stacja Kontroli Pojazdów w Krotoszynie – mechanika pojazdowa, wulkanizacja, geometria 3D, serwis klimatyzacji i regeneracja DPF.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Krotoszyn",
+      "addressCountry": "PL"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Usługi serwisowe",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mechanika pojazdowa i wymiana rozrządu"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wulkanizacja i serwis opon Krotoszyn"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Ustawianie geometrii kół 3D"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Serwis i napełnianie klimatyzacji"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Czyszczenie i regeneracja filtrów DPF"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Przeglądy i badania techniczne SKP"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Naprawa zawieszenia i układu hamulcowego"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wymiana oleju i serwis skrzyń biegów"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Diagnostyka komputerowa silnika"}}
+      ]
+    }
+  }
+  </script>
+
+  <div class="wrapper">
+    <div class="offer-decoration" aria-hidden="true">
+      <hr class="reveal reveal--fade-up">
+      <p class="offer-decoration-text reveal reveal--fade-up"> Zakres usług serwisowych</p>
+    </div>
+
+    <h2 class="offer-title reveal reveal--fade-up" id="promotion-heading">
+     Co możemy zrobić <span>dla Twojego samochodu?</span>
+    </h2>
+    <p class="offer-lead reveal reveal--fade-up">
+    Poniżej znajdziesz zakres prac wykonywanych w naszym warsztacie w Krotoszynie.
+      Od okresowej obsługi i wymiany części eksploatacyjnych,
+      po diagnostykę oraz bardziej zaawansowane naprawy.
+    </p>
+
+    <div class="services-cards">
+
+      <!-- 1. Mechanika i Rozrządy -->
+      <div class="service-card reveal reveal--fade-right delay-100">
+        <span class="service-icon-wrap"><i class="fa-solid fa-wrench service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Mechanika i wymiana rozrządu</h3>
+        <p class="service-description">Profesjonalna mechanika silnikowa w Krotoszynie. Oferujemy wymianę rozrządu (pasek/łańcuch), naprawę sprzęgieł, alternatorów oraz serwis turbosprężarek.</p>
+      </div>
+
+      <!-- 2. Wulkanizacja i Opony (Popularne) -->
+      <div class="service-card service-card--popular reveal reveal--fade-up delay-100">
+       
+        <span class="service-icon-wrap"><i class="fa-solid fa-circle-dot service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Wulkanizacja i serwis opon</h3>
+        <p class="service-description">Szybka wymiana i naprawa opon (stalowe, aluminiowe, Run Flat), wyważanie kół, programowanie czujników TPMS oraz sezonowy hotel opon.</p>
+      </div>
+
+     
+
+      <!-- 4. Klimatyzacja -->
+      <div class="service-card reveal reveal--fade-right delay-200">
+        <span class="service-icon-wrap"><i class="fa-solid fa-snowflake service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Serwis i napełnianie klimatyzacji</h3>
+        <p class="service-description">Kompleksowa obsługa klimatyzacji samochodowej (R134a i R1234yf). Napełnianie, sprawdzanie szczelności, ozonowanie wnętrza oraz naprawy układu.</p>
+      </div>
+ <!-- 3. Geometria 3D (Popularne) -->
+      <div class="service-card service-card--popular reveal reveal--fade-left delay-100">
+      
+        <span class="service-icon-wrap"><i class="fa-solid fa-arrows-up-down-left-right service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Ustawianie geometrii kół 3D</h3>
+        <p class="service-description">Precyzyjna komputerowa geometria kół 3D w Krotoszynie. Eliminujemy ściąganie auta, poprawiamy prowadzenie i chronimy opony przed zużyciem.</p>
+      </div>
+      <!-- 5. Regeneracja DPF/FAP -->
+      <div class="service-card reveal reveal--fade-up delay-200">
+        <span class="service-icon-wrap"><i class="fa-solid fa-filter service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Czyszczenie i regeneracja DPF</h3>
+        <p class="service-description">Hydrodynamiczne czyszczenie filtrów DPF/FAP w Krotoszynie dla aut osobowych, dostawczych i ciężarowych wraz z fachowym demontażem.</p>
+      </div>
+
+      <!-- 6. SKP -->
+      <div class="service-card service-card--popular reveal reveal--fade-left delay-200">
+        
+        <span class="service-icon-wrap"><i class="fa-solid fa-clipboard-check service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Przeglądy i badania techniczne SKP</h3>
+        <p class="service-description">Stacja Kontroli Pojazdów Krotoszyn – okresowe badania techniczne aut osobowych, dostawczych, z instalacją LPG, motocykli, TAXI i po kolizjach.</p>
+      </div>
+
+      <!-- 7. Zawieszenie i Hamulce -->
+      <div class="service-card reveal reveal--fade-right delay-300">
+        <span class="service-icon-wrap"><i class="fa-solid fa-car-burst service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Naprawa zawieszenia i hamulców</h3>
+        <p class="service-description">Wymiana tarcz, klocków, płynu hamulcowego, amortyzatorów i wahaczy. Zapewniamy dokładną diagnostykę i pewne prowadzenie na drodze.</p>
+      </div>
+
+      <!-- 8. Oleje i Skrzynie Biegów -->
+      <div class="service-card reveal reveal--fade-up delay-300">
+        <span class="service-icon-wrap"><i class="fa-solid fa-oil-can service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Wymiana oleju i skrzynie biegów</h3>
+        <p class="service-description">Wymiana oleju silnikowego oraz statyczna i dynamiczna wymiana oleju w automatycznych i manualnych skrzyniach biegów w Krotoszynie.</p>
+      </div>
+
+      <!-- 9. Diagnostyka Komputerowa -->
+      <div class="service-card reveal reveal--fade-left delay-300">
+        <span class="service-icon-wrap"><i class="fa-solid fa-laptop-code service-icon" aria-hidden="true"></i></span>
+        <h3 class="service-name">Diagnostyka komputerowa silnika</h3>
+        <p class="service-description">Szybki odczyt i kasowanie błędów, analiza parametrów LIVE DATA, obsługa samochodów z bramką SGW oraz testy i adaptacja akumulatorów.</p>
+      </div>
+
+    </div>
+
+    <div class="nascar-link">
+      <a href="./cennik-nascar.html" class="nascar-btn" title="Cennik usług serwisowych PPHU NASCAR Krotoszyn">
+        Sprawdź cennik
+      </a>
+    </div>
+  </div>
+</section>
+<section class="hunter-section" id="geometria-kol">
+    <div class="wrapper">
+        <div class="hunter-boxs">
+            <div class="hunter-box-text">
+                <div class="offer-decoration" aria-hidden="true">
+                    <p class="offer-decoration-text reveal reveal--fade-up">
+                        <span class="hunter-badge-pulse" aria-hidden="true"></span>
+                        Hunter Quick Check Drive w Krotoszynie
+                    </p>
+                </div>
+
+                <h2 class="offer-title reveal reveal--fade-up delay-100">
+                    Kontrola ustawienia kół
+                    <span>Bez zdejmowania kół i montowania głowic</span>
+                </h2>
+
+                <p class="hunter-text reveal reveal--fade-up delay-150">
+                    Wystarczy przejechać samochodem przez urządzenie.
+                    <strong>Hunter Quick Check Drive</strong> wykorzystuje
+                    kamery i czujniki laserowe do szybkiej kontroli wybranych
+                    parametrów ustawienia kół. Pomiar trwa kilka sekund,
+                    a jego wynik otrzymujesz w formie czytelnego raportu.
+
+                    To prosty sposób, by sprawdzić, czy warto wykonać
+                    dokładniejszą kontrolę geometrii kół.
+                </p>
+            </div>
+
+            <div class="hunter-photo">
+              <div class="hunter-photo-frame"></div>
+                
+               <img
+            src="./img/hunter-img-sec.png"
+            alt="Hunter Quick Check Drive do szybkiej kontroli ustawienia kół"
+            class="hunter-img"
+            width="640" height="480"
+            loading="lazy" decoding="async"
+        >
+            </div>
+        </div>
+
+        <ul class="hunter-cards reveal reveal--fade-up delay-150"
+            role="list"
+            aria-label="Zalety systemu Hunter Quick Check Drive">
+
+            <li class="hunter-card">
+                <div class="hunter-card-icon" aria-hidden="true">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="hunter-card-title">Pomiar podczas przejazdu</h3>
+                <p class="hunter-card-text">
+                    Nie trzeba zdejmować kół ani montować na nich głowic
+                    pomiarowych. Kontrola odbywa się podczas przejazdu
+                    samochodem przez urządzenie.
+                </p>
+            </li>
+
+            <li class="hunter-card">
+                <div class="hunter-card-icon" aria-hidden="true">
+                    <i class="fa-solid fa-camera"></i>
+                </div>
+                <h3 class="hunter-card-title">8 kamer i 32 sensory laserowe</h3>
+                <p class="hunter-card-text">
+                    System wykorzystuje osiem kamer i 32 sensory laserowe
+                    do szybkiej analizy ustawienia kół. Cały pomiar zajmuje
+                    zaledwie kilka sekund.
+                </p>
+            </li>
+
+            <li class="hunter-card">
+                <div class="hunter-card-icon" aria-hidden="true">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h3 class="hunter-card-title">Raport z wynikiem</h3>
+                <p class="hunter-card-text">
+                    Po pomiarze otrzymujesz raport, który ułatwia ocenę
+                    wyników i pozwala ustalić, czy potrzebna jest
+                    dokładniejsza kontrola geometrii.
+                </p>
+            </li>
+
+            <li class="hunter-card">
+                <div class="hunter-card-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <h3 class="hunter-card-title">Szybka kontrola przed regulacją</h3>
+                <p class="hunter-card-text">
+                    Quick Check Drive pozwala wstępnie sprawdzić ustawienie
+                    kół. Jeśli pomiar wykaże nieprawidłowości, można
+                    wykonać dokładną kontrolę i w razie potrzeby
+                    przeprowadzić regulację.
+                </p>
+            </li>
+        </ul>
+
+        <div class="hunter-cta-box mobile">
+            <a href="./rezerwacja.html"
+               class="hunter-cta hunter-cta-primary"
+               aria-label="Umów pomiar systemem Hunter Quick Check Drive">
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                Zarezerwuj termin
+            </a>
+
+            <a href="./quick-check-drive.html"
+               class="hunter-cta hunter-cta-secondary"
+               aria-label="Poznaj szczegóły systemu Hunter Quick Check Drive">
+                Dowiedz się więcej
+            </a>
+        </div>
+    </div>
+</section>
+<section id="o-nas" class="history-section" aria-labelledby="history-heading">
+  <div class="wrapper">
+    <div class="offer-header">
+      <h2 class="offer-title" id="history-heading">
+        <span>Nie spoczywamy na laurach</span> – Staramy się cały czas rozwijać naszą działalność 
+      </h2>
+    </div>
+
+    <div class="history-box">
+      <ul class="history-grid" role="list">
+
+        <li class="history-card reveal reveal--fade-up delay-100" tabindex="0">
+          <img src="./img/zmiana1.png"
+               alt="Dawna myjnia 24H i Stacja Kontroli Pojazdów NASCAR w Krotoszynie"
+               class="history-card-img" loading="lazy" width="600" height="800">
+          <span class="history-card-year">Dawniej</span>
+          <div class="history-card-content">
+            <h3 class="history-card-title">Myjnia 24H i stacja kontroli</h3>
+            <p class="history-card-text">
+              Tak wyglądało nasze miejsce na Ostrowskiej. Myjnia samoobsługowa
+              czynna całą dobę i Stacja Kontroli Pojazdów obok. Dobra baza,
+              ale wiedzieliśmy, że stać nas na więcej.
+            </p>
+          </div>
+        </li>
+
+        <li class="history-card reveal reveal--fade-up delay-200" tabindex="0">
+          <img src="./img/zmiana2.png"
+               alt="Myjnia 24H przed modernizacją w warsztacie NASCAR"
+               class="history-card-img" loading="lazy" width="600" height="800">
+          <span class="history-card-year">Czas na zmiany</span>
+          <div class="history-card-content">
+            <h3 class="history-card-title">Wiedzieliśmy, że można lepiej</h3>
+            <p class="history-card-text">
+              Czas zrobił swoje, a oczekiwania klientów rosły. Zamiast
+              łatać stare, postanowiliśmy zrobić to porządnie
+              i od podstaw przebudować całą myjnię.
+            </p>
+          </div>
+        </li>
+
+        <li class="history-card reveal reveal--fade-up delay-300" tabindex="0">
+          <img src="./img/zmiana3.png"
+               alt="Trwająca przebudowa myjni przy warsztacie NASCAR"
+               class="history-card-img" loading="lazy" width="600" height="800">
+          <span class="history-card-year">Przebudowa</span>
+          <div class="history-card-content">
+            <h3 class="history-card-title">Ruszyły prace</h3>
+            <p class="history-card-text">
+              Nowa konstrukcja, nowa elewacja, nowe stanowiska. Prace
+              trwały w samym środku sezonu, ale warto było, bo robimy to
+              z myślą o Waszej wygodzie.
+            </p>
+          </div>
+        </li>
+
+        <li class="history-card reveal reveal--fade-up delay-400" tabindex="0">
+          <img src="./img/zmiana4.png"
+               alt="Nowa myjnia Premio przy warsztacie NASCAR w Krotoszynie, wieczorem z podświetleniem LED"
+               class="history-card-img" loading="lazy" width="600" height="800">
+          <span class="history-card-year">Dziś</span>
+          <div class="history-card-content">
+            <h3 class="history-card-title">Nowoczesna myjnia Premio</h3>
+            <p class="history-card-text">
+              Nowy wygląd, lepsze warunki i spójna marka Premio. Ale to
+              nie koniec, bo nadal się rozwijamy i mamy kolejne plany.
+            </p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="o-nas" class="about-section">
+ 
+
+  <div class="wrapper">
+    <div class="offer-header">
+      <div class="offer-decoration" aria-hidden="true">
+        <hr>
+        <p class="offer-decoration-text">Poznaj nas</p>
+      </div>
+
+      <h2 class="offer-title" id="offer-heading">
+        <span>PPHU NASCAR PREMIO</span> – warsztat samochodowy w Krotoszynie
+      </h2>
+    </div>
+
+    <div class="about-wrapper">
+      <div class="about-image-side reveal reveal--fade-right delay-100">
+        <div class="image-showcase">
+          <img
+            src="./img/nascar-onas.png"
+            alt="Warsztat samochodowy PPHU NASCAR PREMIO"
+            class="main-photo"
+            loading="lazy"
+          >
+          <div class="accent-box"></div>
+
+            <figcaption class="cnt-section-badge">
+          <span class="cnt-section-badge-label">Wiedza i doświadczenie</span>
+          <span class="cnt-section-badge-text">Jesteśmy w Krotoszynie od 30 lat</span>
+        </figcaption>
+        </div>
+      </div>
+
+      <ul class="benefit-list">
+
+          <li class="feature-item">
+            <h3 class="benefit-list-about-title">Doświadczenie, które procentuje</h3>
+            <p>
+              30 lat obecności w branży pozwoliło nam poznać
+              różne samochody, problemy i potrzeby kierowców.
+              Wiemy, jak ważna jest sprawna obsługa i rzetelne
+              podejście do każdego zgłoszenia.
+            </p>
+          </li>
+
+          <li class="feature-item">
+            <h3 class="benefit-list-about-title">Wiele usług pod jednym adresem</h3>
+            <p>
+              Warsztat, geometria kół, wulkanizacja, Stacja
+              Kontroli Pojazdów i myjnia – kilka różnych
+              potrzeb możesz zrealizować na terenie jednego obiektu.
+            </p>
+          </li>
+
+          <li class="feature-item">
+            <h3 class="benefit-list-about-title">Rozwijamy się dla kierowców</h3>
+            <p>
+              Modernizujemy obiekt i inwestujemy w wyposażenie,
+              aby stale poszerzać możliwości obsługi samochodów
+              i odpowiadać na zmieniające się potrzeby klientów.
+            </p>
+          </li>
+
+          <li class="feature-item">
+            <h3 class="benefit-list-about-title">Lokalnie -  w Krotoszynie</h3>
+            <p>
+              Działamy na miejscu i obsługujemy kierowców
+              z Krotoszyna oraz okolic. Możesz do nas zadzwonić,
+              zapytać o usługę i ustalić dogodny termin wizyty.
+            </p>
+          </li>
+
+        </ul>
+
+      <div class="nascar-link">
+        <a href="tel:+48627226848" class="nascar-btn">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          Skontaktuj się z nami
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="premio" class="premio">
+<div class="wrapper">
+  <div class="premio-boxs">
+    <div class="premio-box-right reveal reveal--fade-right delay-100">
+        <div class="premio-partner-label">
+            <span class="premio-tag  reveal reveal--fade-up"> Oficjalny partner sieci Premio</span>
+            <div class="line  reveal reveal--fade-up"></div>
+        </div>
+        <h2 class="premio-title  reveal reveal--fade-up"> PPHU NASCAR - AUTORYZOWANY <br> PARTNER <span>PREMIO</span> </h2>
+        <p class="premio-description">  Wybierając nasz warsztat, korzystasz z doświadczenia
+          lokalnego zespołu oraz możliwości, jakie daje
+          przynależność do sieci <a href="https://www.premio.pl/all-dealers/krotoszyn/premio-nascar-30053304.html" class="premio-link" target="_blank">Premio Opony i Serwis Samochodowy </a> </p>
+        <p class="premio-description">
+         
+        
+         To dla Ciebie większy wybór produktów, dostęp do
+          sprawdzonych rozwiązań serwisowych i zaplecze
+          ogólnopolskiej sieci.
+        </p>
+
+        <div class="premio-widgets">
+
+          <div class="premio-widget">
+            <div class="widget-header">
+              <i class="fas fa-crosshairs"></i>
+              <h4 class="widget-title">GEOMETRIA 3D</h4>
+            </div>
+            <p class="widget-text"> Laserowa precyzja ustawienia zawieszenia na maszynach Hunter.  </p>
+          </div>
+
+        <div class="premio-widget">
+            <div class="widget-header">
+              <i class="fas fa-crosshairs"></i>
+              <h4 class="widget-title">PRECYZYJNY POMIAR</h4>
+            </div>
+            <p class="widget-text">
+              Korzystamy z profesjonalnego wyposażenia Hunter
+              do kontroli i ustawiania geometrii kół.
+            </p>
+          </div>
+
+          <div class="premio-widget">
+            <div class="widget-header">
+              <i class="fas fa-car"></i>
+              <h4 class="widget-title">SZEROKI WYBÓR OPON</h4>
+            </div>
+            <p class="widget-text">
+              Możemy dobrać opony do Twojego samochodu,
+              potrzeb i budżetu, korzystając z oferty marek
+              dostępnych w sieci Premio.
+            </p>
+          </div>
+
+          <div class="premio-widget">
+            <div class="widget-header">
+              <i class="fas fa-medal"></i>
+              <h4 class="widget-title">ZAPLECZE SIECI PREMIO</h4>
+            </div>
+            <p class="widget-text">
+              Korzystamy z doświadczenia i rozwiązań
+              ogólnopolskiej sieci serwisowej, pozostając
+              lokalnym warsztatem w Krotoszynie.
+            </p>
+          </div>
+
+        </div>
+
+    </div>
+
+      <div class="premio-box-second reveal reveal--fade-left delay-100">
+          <img src="./img/premio-man.png" class="premio-box-image-photo">
+      </div>
+    
+  </div>
+</div>
+</section>
+<section class="cnt-baner">
+  <div class="cnt-baner-img">
+    <div class="cnt-baner-shadow"></div>
+    <div class="wrapper">
+      <div class="cnt-baner-text">
+
+        <h2 class="cnt-baner-text-title reveal reveal--fade-up">
+          Potrzebujesz pomocy z samochodem? Skontaktuj się z warsztatem
+          <span> PPHU NASCAR PREMIO w Krotoszynie.</span>
+        </h2>
+
+        <div class="hunter-cta-box mobile">
+          <a href="tel:+48627226848"
+             class="hunter-cta hunter-cta-primary"
+             aria-label="Zadzwoń do warsztatu NASCAR w Krotoszynie">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            Zadzwoń do nas
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="opinie">
+  <div class="wrapper">
+      <div class="offer-decoration" aria-hidden="true">
+        <hr class="reveal reveal--fade-up">
+        <p class="offer-decoration-text reveal reveal--fade-up">Zobacz co o nas mówią</p>
+      </div>
+      <h2 class="offer-title reveal reveal--fade-up">Opinie naszych klientów</h2>
+      <div class="testimonials-divider"></div>
+    <div class="google-reviews-widget">
+      <a href="https://www.google.com/search?q=nascar+krotoszyn+opinie" target="_blank" rel="noopener noreferrer" aria-label="Zobacz wszystkie opinie o Nascar w Google: ocena 4,6 na 5, 202 opinie (nowa karta)">
+        <div class="widget-content">
+          <i class="fa-brands fa-google"></i>
+          <div class="reviews-info">
+            <div class="stars" aria-hidden="true">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <span class="rating-text"><strong>4,6</strong> (202 opinii)</span>
+          </div>
+        </div>
+      </a>
+      <p class="verified-badge">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Zweryfikowane opinie z Google
+      </p>
+    </div>
+ 
+  <ul class="testimonials-boxs" role="list" tabindex="0" aria-label="Opinie klientów, przesuń palcem w bok">
+
+  <li class="testimonials-box">
+    <div class="testimonials-box-header">
+      <div class="testimonial-card-rating" aria-label="Ocena: 5 na 5 gwiazdek">
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+      </div>
+      <i class="fa-brands fa-google" aria-hidden="true"></i>
+    </div>
+    <blockquote class="testimonial-box-text">
+      Usługi zawsze wykonane terminowo, bardzo dobry kontakt przed jak i w trakcie naprawy pojazdu dotyczący zużytych elementów, potrzebnych części, wyceny itd. Otrzymałem również bez wahania pomoc w sytuacji nagłej, za co jestem wdzięczny. Serdecznie polecam!
+    </blockquote>
+    <div class="testimonial-box-name">
+      <cite class="testimonial-box-name-info">Krzysztof</cite>
+      <p class="testimonial-box-info-text">Opinia Google</p>
+    </div>
+  </li>
+
+  <li class="testimonials-box">
+    <div class="testimonials-box-header">
+      <div class="testimonial-card-rating" aria-label="Ocena: 5 na 5 gwiazdek">
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+      </div>
+      <i class="fa-brands fa-google" aria-hidden="true"></i>
+    </div>
+    <blockquote class="testimonial-box-text">
+      Fachowa, miła, kompetentna obsługa. Mimo że awaria klimy okazała się poważniejsza, niż myślałem, Panowie poradzili sobie świetnie. Cena też bardzo konkurencyjna. Ogólnie - polecam!
+    </blockquote>
+    <div class="testimonial-box-name">
+      <cite class="testimonial-box-name-info">Tomasz</cite>
+      <p class="testimonial-box-info-text">Opinia Google</p>
+    </div>
+  </li>
+
+  <li class="testimonials-box">
+    <div class="testimonials-box-header">
+      <div class="testimonial-card-rating" aria-label="Ocena: 5 na 5 gwiazdek">
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+        <span class="star star--filled" aria-hidden="true">★</span>
+      </div>
+      <i class="fa-brands fa-google" aria-hidden="true"></i>
+    </div>
+    <blockquote class="testimonial-box-text">
+      Miła obsługa. Szybka diagnoza usterki klimatyzacji i szybki czas naprawy. Generalnie jestem bardzo zadowolony i polecam.
+    </blockquote>
+    <div class="testimonial-box-name">
+      <cite class="testimonial-box-name-info">Bolesław</cite>
+      <p class="testimonial-box-info-text">Opinia Google</p>
+    </div>
+  </li>
+
+</ul>
+ 
+    <div class="testimonials-link reveal reveal--fade-up delay-100">
+      <a href="https://www.google.com/search?q=nascar+krotoszyn+opinie" target="_blank" rel="noopener noreferrer" class="testimonials-btn">
+        Zobacz wszystkie <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+ 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Nascar",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.6",
+    "reviewCount": "202"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Krzysztof" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+      "reviewBody": "Usługi zawsze wykonane terminowo, bardzo dobry kontakt w trakcie naprawy, pomoc w sytuacji nagłej."
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Tomasz" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+      "reviewBody": "Fachowa, kompetentna obsługa, naprawa klimatyzacji wykonana świetnie, cena konkurencyjna."
+    },
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Bolesław" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5" },
+      "reviewBody": "Miła obsługa, szybka diagnoza usterki klimatyzacji i szybki czas naprawy."
+    }
+  ]
+}
+</script>
+
+
+<section class="faq-section" id="faq-section">
+  <div class="wrapper">
+
+    <div class="offer-decoration">
+      <hr>
+      <p class="offer-decoration-text">FAQ</p>
+    </div>
+
+    <h2 class="offer-title">
+      Zanim odwiedzisz nasz warsztat
+      <span><br>odpowiadamy na najczęstsze pytania</span>
+    </h2>
+
+    <div class="faq-container">
+
+    
+      <div class="faq-item reveal reveal--fade-up delay-100">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Jak rozpoznać, że samochód wymaga kontroli geometrii kół?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Warto sprawdzić geometrię, jeśli samochód ściąga na jedną stronę,
+            kierownica podczas jazdy na wprost jest przekrzywiona lub opony
+            zużywają się nierównomiernie. Kontrola jest również wskazana
+            po naprawach elementów zawieszenia i układu kierowniczego.
+            W naszym warsztacie wykonujemy komputerowy pomiar geometrii 3D.
+          </p>
+        </div>
+      </div>
+
+     
+      <div class="faq-item reveal reveal--fade-up delay-200">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czym różni się Quick Check Drive od pełnej geometrii 3D?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Hunter Quick Check Drive pozwala szybko sprawdzić ustawienie kół
+            podczas przejazdu przez urządzenie. To wygodny sposób na wstępną
+            kontrolę i wykrycie ewentualnych odchyleń. Pełna geometria 3D
+            to dokładniejsza procedura pomiarowa, która pozwala ocenić
+            ustawienia i w razie potrzeby je skorygować.
+          </p>
+        </div>
+      </div>
+
+    
+      <div class="faq-item reveal reveal--fade-up delay-300">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czy mogę przyjechać do warsztatu, jeśli nie wiem, co dokładnie
+            jest zepsute?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Oczywiście. Nie musisz samodzielnie rozpoznawać usterki.
+            Wystarczy, że opiszesz objawy, na przykład stukanie podczas
+            jazdy, problemy z uruchomieniem silnika, zapaloną kontrolkę
+            lub niepokojące zachowanie samochodu. Możemy rozpocząć od
+            diagnostyki i sprawdzenia elementów związanych z problemem.
+          </p>
+        </div>
+      </div>
+
+    
+      <div class="faq-item reveal reveal--fade-up delay-400">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czy przed naprawą mogę poznać jej przewidywany koszt?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Koszt naprawy zależy od rodzaju usterki, zakresu prac i
+            potrzebnych części. Najpierw trzeba ustalić przyczynę problemu
+            i zakres naprawy. W przypadku pytań o cenę konkretnej usługi
+            możesz skontaktować się z nami telefonicznie lub sprawdzić
+            dostępny <a href="./cennik-nascar.html">cennik na stronie.</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal--fade-up delay-500">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czy serwisujecie opony Run Flat i czujniki ciśnienia TPMS?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Tak. Wykonujemy wymianę i naprawę opon, wyważanie kół,
+            obsługę opon Run Flat oraz programowanie czujników TPMS.
+            Oferujemy również sezonowy hotel opon. Jeśli nie masz pewności,
+            czy obsłużymy konkretny rodzaj ogumienia lub czujnika,
+            skontaktuj się z nami przed wizytą.
+          </p>
+        </div>
+      </div>
+
+
+     
+      <div class="faq-item reveal reveal--fade-up delay-700">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czy zajmujecie się czyszczeniem filtrów DPF i FAP?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Tak. Wykonujemy hydrodynamiczne czyszczenie filtrów DPF/FAP
+            w samochodach osobowych, dostawczych i ciężarowych.
+            Usługa obejmuje również fachowy demontaż filtra.
+            Jeśli pojawia się kontrolka DPF lub problem z jego
+            prawidłowym działaniem, warto skontaktować się z naszym warsztatem
+            i ustalić dalsze postępowanie.
+          </p>
+        </div>
+      </div>
+
+     
+      <div class="faq-item reveal reveal--fade-up delay-800">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Czy wykonujecie badania techniczne samochodów z instalacją LPG?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Tak. Na naszej Stacji Kontroli Pojazdów wykonujemy okresowe
+            badania techniczne samochodów osobowych, również z instalacją
+            LPG. Obsługujemy także między innymi motocykle, taksówki
+            i pojazdy po kolizjach. W razie wątpliwości dotyczących
+            rodzaju badania najlepiej skontaktować się z SKP.
+          </p>
+        </div>
+      </div>
+
+  
+      <div class="faq-item reveal reveal--fade-up delay-900">
+        <div class="faq-question">
+          <h3 class="faq-question-title">
+            Jak umówić wizytę i gdzie znajduje się warsztat?
+          </h3>
+          <span class="faq-toggle-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>
+            PPHU NASCAR PREMIO znajduje się przy ul. Ostrowskiej 157
+            w Krotoszynie. Termin wizyty możesz ustalić telefonicznie
+            pod numerem 62 722 68 48 lub skorzystać z rezerwacji online.
+            Jeśli nie wiesz, jaką usługę wybrać, opisz nam problem
+            z samochodem, my pomożemy ustalić, od czego zacząć.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+   
+
+  </div>
+</section>
+
+
+
+
+
+<section class="cnt-section" id="kontakt" aria-labelledby="contact-heading">
+  <div class="wrapper">
+
+    <div class="offer-header">
+      <div class="offer-decoration" aria-hidden="true">
+        <hr>
+        <p class="offer-decoration-text">Masz problem z samochodem?</p>
+      </div>
+
+      <h2 class="offer-title" id="contact-heading">
+        <span>Skontaktuj</span> się z nami
+      </h2>
+    </div>
+
+    <div class="cnt-section-layout">
+
+    
+      <figure class="cnt-section-visual">
+        <img src="./img/nascar-contact.webp"
+             alt="Warsztat NASCAR w Krotoszynie wieczorem"
+             class="cnt-section-img" loading="lazy" width="800" height="600">
+        <figcaption class="cnt-section-badge">
+          <span class="cnt-section-badge-label">Zapraszamy</span>
+          <span class="cnt-section-badge-text">Ostrowska 157, Krotoszyn</span>
+        </figcaption>
+      </figure>
+
+    
+      <ul class="cnt-section-list" role="list">
+
+        <li class="cnt-section-item">
+          <a href="tel:+48627226848" class="cnt-section-link">
+            <div class="cnt-section-block2">
+              <p class="cnt-sec-block-text">Zadzwoń do nas</p>
+              <span class="cnt-section-link-text">62 722 68 48</span>
+            </div>
+            <div class="cnt-section-block" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+          </a>
+        </li>
+<li class="cnt-section-item">
+  <a href="./rezerwacja.html" class="cnt-section-link"
+     target="_blank" rel="noopener noreferrer">
+    <div class="cnt-section-block2">
+      <p class="cnt-sec-block-text">Umów usługę online</p>
+      <span class="cnt-section-link-text">Zarezerwuj termin</span>
+    </div>
+    <div class="cnt-section-block" aria-hidden="true">
+      <i class="fa-solid fa-calendar-check"></i>
+    </div>
+  </a>
+</li>
+        <li class="cnt-section-item">
+          <a href="mailto:biuro@nascar.com.pl" class="cnt-section-link">
+            <div class="cnt-section-block2">
+              <p class="cnt-sec-block-text">Napisz do nas</p>
+              <span class="cnt-section-link-text">biuro@nascar.com.pl</span>
+            </div>
+            <div class="cnt-section-block" aria-hidden="true">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+          </a>
+        </li>
+
+        <li class="cnt-section-item">
+          <a href="https://www.google.com/maps/search/?api=1&query=Ostrowska+157+Krotoszyn"
+             class="cnt-section-link" target="_blank" rel="noopener noreferrer">
+            <div class="cnt-section-block2">
+              <p class="cnt-sec-block-text">Jak dojechać</p>
+              <span class="cnt-section-link-text">Ostrowska 157, Krotoszyn</span>
+            </div>
+            <div class="cnt-section-block" aria-hidden="true">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-map">
+    <iframe 
+      title="Google Map"
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19915.72681539247!2d17.440795556871638!3d51.68979784082968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470546367b7e5f75%3A0x3a38641ba50c9cdd!2sPremio%20Nascar%20Krotoszyn!5e1!3m2!1sen!2spl!4v1770376580012!5m2!1sen!2spl"      width="100%" 
+      height="100%" 
+      style="border: 0" 
+      allowfullscreen="true" 
+      loading="lazy">
+    </iframe>
+  </div>
+
+<div class="wrapper">
+  
+  <div class="footer-container">
+        <div class="footer-column footer-about">
+            <img src="./img/premio-logo.svg" alt="PPHU NASCAR Logo" class="footer-logo">
+            <p class="about-footer-text">Twoje zaufane miejsce na mapie Krotoszyna. Stawiamy na jakość, terminowość i pełne zadowolenie klienta.</p>
+            <ul class="contact-main-list">
+              <li> <a href="tel:+48500600700" class="footer-link-about"> <span>Adres:</span> ul. Ostrowska 157, 63-700 Krotoszyn </a>  </li>     
+              <li> <a href="tel:+48500600700" class="footer-link-about"> <span>Tel:</span> +48 668 124 983 </a> </li>   
+              <li>  <a href="mailto:biuro@nascar.com.pl" class="footer-link-about"> <span>E-mail:</span> biuro@nascar.com.pl</a>  </li>  
+            </ul>
+            <h3 class="company-inf-title">Dane firmowe:</h3>
+            <p class="company-inf">P.P.H.U. "NASCAR" AGNIESZKA NASKRĘTSKA</p>
+            <p class="company-inf"> Adres: ul. Ostrowska 157 63-700 Krotoszyn </p>
+            <p class="company-inf"> NIP: 6211138170 </p>
+            <p class="company-inf"> REGON: 250703073</p>
+        </div>
+
+        <div class="footer-column footer-departments">
+            <h3>Działy i Kontakt</h3>
+            <div class="dept">
+                <strong>Biuro:</strong> <a href="tel:+48627226848">+48 668124983</a><br>
+                <span>pn - pt 8:00 - 17:00</span>
+            </div>
+            <div class="dept">
+                <strong>Serwis:</strong> <a href="tel:+48668124983">+48 668 124 983</a><br>
+                <span>pn - pt 8:00 - 17:00</span>
+            </div>
+            <div class="dept">
+                <strong>Stacja Kontroli:</strong> <a href="tel:+48602259682">+48 668124983</a><br>
+                <span>pn - pt 8:00 - 20:00 | so 8:00 - 14:00</span>
+            </div>
+           
+        </div>
+
+        <div class="footer-column footer-services">
+            <h3>Nasze Usługi</h3>
+            <ul class="footer-column-list">
+
+          <li>
+            <a href="serwis-samochodowy.html" class="footer-column-link">
+              Serwis samochodowy
+            </a>
+          </li>
+
+          <li>
+            <a href="geometria-kol-krotoszyn.html" class="footer-column-link">
+              Geometria kół
+            </a>
+          </li>
+
+          <li>
+            <a href="quick-check-drive.html" class="footer-column-link">
+              Hunter Quick Check Drive
+            </a>
+          </li>
+
+          <li>
+            <a href="wymiana-opon.html" class="footer-column-link">
+              Wymiana opon
+            </a>
+          </li>
+
+          <li>
+            <a href="felgi.html" class="footer-column-link">
+             Konfigurator Felg
+            </a>
+          </li>
+
+          <li>
+            <a href="myjnia-bezdotykowa.html" class="footer-column-link">
+              Myjnia bezdotykowa
+            </a>
+          </li>
+
+          <li>
+            <a href="stacja-kontroli-pojazdow.html" class="footer-column-link">
+              Stacja kontroli pojazdów
+            </a>
+          </li>
+
+        </ul>
+        </div>
+
+        <div class="footer-column footer-nav">
+            <h3>Nawigacja</h3>
+            <nav>
+                <ul class="footer-column-list">
+
+            <li>
+              <a href="index.html" class="footer-column-link">
+                Strona główna
+              </a>
+            </li>
+
+            <li>
+              <a href="cennik-nascar.html" class="footer-column-link">
+                Cennik usług
+              </a>
+            </li>
+
+            <li>
+              <a href="./rezerwacja.html" class="footer-column-link">
+                Rezerwacja terminu
+              </a>
+            </li>
+
+            <li>
+              <a href="geometria-kol-krotoszyn.html" class="footer-column-link">
+                Geometria kół
+              </a>
+            </li>
+
+            <li>
+              <a href="quick-check-drive.html" class="footer-column-link">
+                Quick Check Drive
+              </a>
+            </li>
+
+            <li>
+              <a href="myjnia-bezdotykowa.html" class="footer-column-link">
+                Myjnia
+              </a>
+            </li>
+
+            <li>
+              <a href="stacja-kontroli-pojazdow.html" class="footer-column-link">
+                Stacja kontroli pojazdów
+              </a>
+            </li>
+
+            <li>
+              <a href="mailto:biuro@nascar.com.pl" class="footer-column-link">
+                Kontakt
+              </a>
+            </li>
+
+          </ul>
+            </nav>
+        </div>
+    </div>
+
+
+    <div class="footer-bottom">
+    <p class="footer-bottom-text">
+      &copy; <span class="footer-year"></span> PPHU NASCAR. Wszystkie prawa zastrzeżone. <br>
+      <a href="https://gawelstudio.pl" rel="noopener" class="footer-link-creator">Created by Adrian Gaweł</a>
+    </p>
+  </div>
+
+    
+   
+</div>
+</footer>
+
+<script type="module" src="./script/main.js"></script>
+
+</body>
+</html>
